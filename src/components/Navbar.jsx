@@ -24,10 +24,11 @@ export default function Navbar() {
     }, [location]);
 
     const navLinks = [
-        { label: 'Collection', href: '/shop' },
-        { label: 'New Arrivals', href: '/shop?filter=new' },
-        { label: 'Sale', href: '/shop?filter=sale' },
+        { label: 'Formal Shirts', href: '/shop?category=Formal+Shirts' },
+        { label: 'Formal Trousers', href: '/shop?category=Formal+Trousers' },
+        { label: 'Old Money', href: '/shop?category=Old+Money' },
     ];
+
 
     return (
         <>

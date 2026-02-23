@@ -27,10 +27,10 @@ export default function Footer() {
                         <h4 className="footer__col-title">Shop</h4>
                         <ul>
                             <li><Link to="/shop">All Collections</Link></li>
+                            <li><Link to="/shop?category=Formal+Shirts">Formal Shirts</Link></li>
+                            <li><Link to="/shop?category=Formal+Trousers">Formal Trousers</Link></li>
+                            <li><Link to="/shop?category=Old+Money">Old Money</Link></li>
                             <li><Link to="/shop?filter=new">New Arrivals</Link></li>
-                            <li><Link to="/shop?filter=sale">Sale</Link></li>
-                            <li><Link to="/shop">Outerwear</Link></li>
-                            <li><Link to="/shop">Dresses</Link></li>
                         </ul>
                     </div>
                     <div className="footer__col">
@@ -46,9 +46,9 @@ export default function Footer() {
                     <div className="footer__col">
                         <h4 className="footer__col-title">Company</h4>
                         <ul>
-                            <li><a href="#">Our Story</a></li>
-                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Our Heritage</a></li>
                             <li><a href="#">Craftsmanship</a></li>
+                            <li><a href="#">Bespoke Service</a></li>
                             <li><a href="#">Press</a></li>
                             <li><a href="#">Careers</a></li>
                         </ul>
@@ -56,8 +56,8 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__newsletter">
-                    <h4 className="footer__col-title">The Edit</h4>
-                    <p>Subscribe for early access to new arrivals and exclusive offers.</p>
+                    <h4 className="footer__col-title">The Gentleman's Edit</h4>
+                    <p>Subscribe for early access to new formal collections and private trunk shows.</p>
                     <form className="newsletter-form" onSubmit={e => e.preventDefault()}>
                         <input
                             type="email"

@@ -1,15 +1,28 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../context/ProductContext';
 import './Shop.css';
 
 export default function Shop() {
     const { products, categories } = useProducts();
-    const [activeCategory, setActiveCategory] = useState('All');
+    const [searchParams, setSearchParams] = useSearchParams();
     const [sortBy, setSortBy] = useState('default');
     const [filterOpen, setFilterOpen] = useState(false);
+
+    // Derive active category directly from URL — no useEffect timing gap
+    const urlCat = searchParams.get('category');
+    const activeCategory = (urlCat && categories.includes(urlCat)) ? urlCat : 'All';
+
+    function handleCategoryClick(cat) {
+        if (cat === 'All') {
+            setSearchParams({});
+        } else {
+            setSearchParams({ category: cat });
+        }
+    }
 
     const filtered = useMemo(() => {
         let list = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
@@ -17,7 +30,7 @@ export default function Shop() {
         if (sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
         if (sortBy === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
         return list;
-    }, [activeCategory, sortBy]);
+    }, [activeCategory, sortBy, products]);
 
     return (
         <motion.main
@@ -50,8 +63,10 @@ export default function Shop() {
                         <button
                             key={cat}
                             className={`category-btn ${activeCategory === cat ? 'active' : ''}`}
-                            onClick={() => setActiveCategory(cat)}
-                            id={`cat-${cat.toLowerCase()}`}
+                            onClick={() => handleCategoryClick(cat)}
+
+                            id={`cat-${cat.toLowerCase().replace(/\s+/g, '-')}`}
+
                         >
                             {cat}
                         </button>

@@ -23,11 +23,11 @@
   --warm-white: #faf8f4;
   --muted: #8c8880;
   --muted-2: #6b6760;
-  --accent: #c0392b;
-  /* terracotta red — for sale / emphasis */
-  --accent-2: #2b5c4f;
-  /* forest green — secondary accent */
-  --accent-light: rgba(43, 92, 79, 0.1);
+  --accent: #6b2737;
+  /* dark burgundy/wine — for sale/emphasis */
+  --accent-2: #1a2744;
+  /* deep navy — old money accent, em text */
+  --accent-light: rgba(26, 39, 68, 0.08);
 
   /* Typography */
   --font-display: 'Syne', sans-serif;
